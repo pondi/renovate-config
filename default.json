@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate rules: one weekly PR with minor and patch updates, merged automatically once CI passes. No major updates.",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Oslo",
+  "schedule": ["before 7am on monday"],
+  "dependencyDashboard": false,
+  "minimumReleaseAge": "3 days",
+  "automerge": false,
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Group minor and patch updates in one PR and merge it when all checks pass",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "all dependencies (minor and patch)",
+      "groupSlug": "all-dependencies",
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Skip major updates and changes that are not version updates",
+      "matchUpdateTypes": [
+        "major",
+        "pin",
+        "pinDigest",
+        "digest",
+        "lockFileMaintenance",
+        "rollback",
+        "bump",
+        "replacement"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Skip 0.x minor updates, which may contain breaking changes",
+      "matchCurrentVersion": "/^[~^v]*0\\./",
+      "matchUpdateTypes": ["minor"],
+      "enabled": false
+    }
+  ],
+  "lockFileMaintenance": {
+    "enabled": false
+  },
+  "vulnerabilityAlerts": {
+    "enabled": false
+  }
+}
