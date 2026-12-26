@@ -4,7 +4,7 @@
   "extends": ["config:recommended"],
   "timezone": "Europe/Oslo",
   "schedule": ["before 7am on monday"],
-  "dependencyDashboard": false,
+  "dependencyDashboard": { "enabled": false },
   "minimumReleaseAge": "3 days",
   "automerge": false,
   "platformAutomerge": false,
